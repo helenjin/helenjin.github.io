@@ -332,6 +332,21 @@
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 			<script>
+				// Safari miscomputes atan2() with container units (it gives 45deg), so measure
+				// the hillside slope here and hand the angle to the CSS as --slope.
+				(function() {
+					var wrap = document.getElementById('me-avatar'), hill = wrap && wrap.querySelector('.hill');
+					if (!hill) return;
+					function update() {
+						if (hill.offsetWidth) wrap.style.setProperty('--slope', Math.atan2(hill.offsetHeight, hill.offsetWidth) + 'rad');
+					}
+					update();
+					if (window.ResizeObserver) new ResizeObserver(update).observe(hill);
+					else window.addEventListener('resize', update);
+				})();
+			</script>
+
+			<script>
 				// Light bulb: show it once the cursor comes within range of the photo.
 				(function() {
 					var avatar = document.querySelector('#me-avatar img');

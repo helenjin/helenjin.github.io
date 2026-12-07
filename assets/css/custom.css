@@ -139,7 +139,7 @@
 
 		.climber .pusher {
 			transform-origin: 0 100%;
-			transform: rotate(calc(-1 * atan2(100cqh, 100cqw)));
+			transform: rotate(calc(-1 * var(--slope, atan2(100cqh, 100cqw))));
 		}
 
 		.climber .figure {
@@ -194,7 +194,7 @@
 		/* Lean with the downhill slope, then pitch up on takeoff */
 		.flyer .tilt {
 			transform-origin: 0 100%;
-			transform: rotate(atan2(100cqh, 100cqw));
+			transform: rotate(var(--slope, atan2(100cqh, 100cqw)));
 		}
 
 		.flyer .pegasus {
