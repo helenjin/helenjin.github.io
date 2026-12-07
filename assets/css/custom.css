@@ -135,12 +135,11 @@
 		left: 0;
 		bottom: 0;
 		animation: climb 24s linear infinite;
+		/* Rotate this div, not the <svg>: Safari pivots transformed <svg> elements
+		   around the wrong point, which lifts the figures off the line. */
+		transform-origin: 0 100%;
+		transform: rotate(calc(-1 * var(--slope, atan2(100cqh, 100cqw))));
 	}
-
-		.climber .pusher {
-			transform-origin: 0 100%;
-			transform: rotate(calc(-1 * var(--slope, atan2(100cqh, 100cqw))));
-		}
 
 		.climber .figure {
 			stroke: var(--ink);
@@ -189,15 +188,13 @@
 		bottom: 100%;
 		opacity: 0;
 		animation: take-flight 24s linear infinite;
+		/* Lean with the downhill slope (on the div, not the <svg>, for Safari) */
+		transform-origin: 0 100%;
+		transform: rotate(var(--slope, atan2(100cqh, 100cqw)));
 	}
 
-		/* Lean with the downhill slope, then pitch up on takeoff */
+		/* then pitch up on takeoff */
 		.flyer .tilt {
-			transform-origin: 0 100%;
-			transform: rotate(var(--slope, atan2(100cqh, 100cqw)));
-		}
-
-		.flyer .pegasus {
 			transform-origin: 35% 95%;
 			animation: pitch 24s linear infinite;
 		}
@@ -280,7 +277,7 @@
 		.climber .leg,
 		.climber .rock,
 		.flyer,
-		.flyer .pegasus,
+		.flyer .tilt,
 		.flyer .wing {
 			animation: none;
 		}
