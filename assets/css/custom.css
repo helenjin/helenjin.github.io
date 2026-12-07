@@ -375,6 +375,17 @@
 			line-height: 1.6;
 		}
 
+		#me .bio p.reading {
+			margin: -0.6em 0 1.2em;
+			font-size: 15px;
+			color: #666;
+		}
+
+			#me .bio p.reading a {
+				text-decoration: underline;
+				text-decoration-color: #c8cccf;
+			}
+
 	#me header a {
 		color: grey;
 		text-decoration: none;
